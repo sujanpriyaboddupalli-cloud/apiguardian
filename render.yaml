@@ -1,0 +1,48 @@
+# Render Blueprint: creates both services from this repo.
+# Dashboard -> New -> Blueprint -> pick your GitHub repo.
+services:
+  - type: web
+    name: apiguardian-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI        # your MongoDB Atlas connection string
+        sync: false
+      - key: CORS_ORIGIN        # your frontend URL, e.g. https://apiguardian-web.onrender.com
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: API Guardian <alerts@example.com>
+
+  - type: web
+    name: apiguardian-web
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: node .output/server/index.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: VITE_USE_MOCK_API
+        value: "false"
+      - key: VITE_API_BASE_URL  # your API URL + /api, e.g. https://apiguardian-api.onrender.com/api
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false

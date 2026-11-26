@@ -1,0 +1,71 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+
+jobs:
+  # 1) Runs on every push and PR: install, lint, build the frontend.
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_USE_MOCK_API: "false"
+
+  # 2) Only on main: build images, push to ECR, then restart containers on EC2.
+  deploy:
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # lets GitHub assume an AWS role without stored keys (OIDC)
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push web image
+        run: |
+          docker build -t ${{ steps.ecr.outputs.registry }}/apiguardian-web:latest \
+            --build-arg VITE_API_BASE_URL=https://${{ vars.API_DOMAIN }}/api \
+            --build-arg VITE_USE_MOCK_API=false \
+            --build-arg VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }} .
+          docker push ${{ steps.ecr.outputs.registry }}/apiguardian-web:latest
+
+      - name: Build and push api image
+        run: |
+          docker build -t ${{ steps.ecr.outputs.registry }}/apiguardian-api:latest ./backend
+          docker push ${{ steps.ecr.outputs.registry }}/apiguardian-api:latest
+
+      - name: Deploy on EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/apiguardian/deploy
+            aws ecr get-login-password --region ${{ vars.AWS_REGION }} | \
+              docker login --username AWS --password-stdin ${{ steps.ecr.outputs.registry }}
+            docker compose -f docker-compose.prod.yml pull
+            docker compose -f docker-compose.prod.yml up -d
+            docker image prune -f
