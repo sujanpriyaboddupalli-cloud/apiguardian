@@ -4,6 +4,11 @@ services:
   - type: web
     name: apiguardian-api
     runtime: node
+    - type: web
+    name: apiguardian-api
+    runtime: node
+    plan: free
+    rootDir: backend
     rootDir: backend
     buildCommand: npm install --omit=dev
     startCommand: npm start
@@ -33,6 +38,11 @@ services:
   - type: web
     name: apiguardian-web
     runtime: node
+     - type: web
+    name: apiguardian-web
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
     buildCommand: npm install && npm run build
     startCommand: node .output/server/index.mjs
     envVars:
