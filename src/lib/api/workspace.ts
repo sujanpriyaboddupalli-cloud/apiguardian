@@ -52,7 +52,14 @@ const REGIONS = ["us-east-1", "eu-west-1", "us-west-2", "ap-south-1", "eu-centra
 
 function apiHost(email: string): string {
   const domain = (email.split("@")[1] ?? "acme.io").toLowerCase();
-  const generic = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com"];
+  const generic = [
+    "gmail.com",
+    "googlemail.com",
+    "outlook.com",
+    "hotmail.com",
+    "yahoo.com",
+    "icloud.com",
+  ];
   if (generic.includes(domain)) {
     const local = (email.split("@")[0] ?? "app").replace(/[^a-z0-9]/gi, "").toLowerCase();
     return `api.${local || "app"}.dev`;
@@ -85,9 +92,7 @@ function generate(email: string): Workspace {
       intervalSeconds: [30, 60, 120, 300][Math.floor(rand() * 4)]!,
       status,
       responseTimeMs: Math.round(base * factor),
-      uptime30d: Number(
-        (status === "down" ? 97 + rand() * 1.6 : 99.2 + rand() * 0.79).toFixed(3),
-      ),
+      uptime30d: Number((status === "down" ? 97 + rand() * 1.6 : 99.2 + rand() * 0.79).toFixed(3)),
       lastCheckedAt: new Date(now - Math.floor(rand() * 90_000)).toISOString(),
       latencySeries: Array.from({ length: 28 }, () =>
         Math.max(8, Math.round(base * factor + (rand() - 0.5) * base * 0.7)),
@@ -105,16 +110,12 @@ function generate(email: string): Workspace {
       monitorId: m.id,
       monitorName: m.name,
       title:
-        m.status === "down"
-          ? `${m.name} returning 5xx errors`
-          : `Elevated latency on ${m.name}`,
+        m.status === "down" ? `${m.name} returning 5xx errors` : `Elevated latency on ${m.name}`,
       severity: m.status === "down" ? "critical" : "major",
       state: open ? (rand() > 0.5 ? "identified" : "investigating") : "resolved",
       startedAt: startedAt.toISOString(),
       resolvedAt: resolvedAt ? resolvedAt.toISOString() : null,
-      durationMinutes: Math.round(
-        ((resolvedAt?.getTime() ?? now) - startedAt.getTime()) / 60_000,
-      ),
+      durationMinutes: Math.round(((resolvedAt?.getTime() ?? now) - startedAt.getTime()) / 60_000),
       affectedRegions: [m.region],
       ...(resolvedAt ? { rootCause: "Connection pool saturation under peak write load." } : {}),
       timeline: [

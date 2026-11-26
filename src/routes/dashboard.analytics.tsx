@@ -10,7 +10,10 @@ export const Route = createFileRoute("/dashboard/analytics")({
   head: () => ({
     meta: [
       { title: "Analytics — API Sentinel" },
-      { name: "description", content: "Latency distribution, availability trends and per-region breakdowns." },
+      {
+        name: "description",
+        content: "Latency distribution, availability trends and per-region breakdowns.",
+      },
       { property: "og:title", content: "Analytics — API Sentinel" },
       { property: "og:description", content: "Latency and availability analytics across regions." },
     ],
@@ -31,7 +34,10 @@ function AnalyticsPage() {
             {overview.isLoading ? (
               <div className="glass h-56 animate-pulse rounded-xl" />
             ) : overview.isError ? (
-              <ErrorBlock message={(overview.error as Error).message} onRetry={() => overview.refetch()} />
+              <ErrorBlock
+                message={(overview.error as Error).message}
+                onRetry={() => overview.refetch()}
+              />
             ) : overview.data ? (
               <LatencyChart series={overview.data.latencySeries} />
             ) : null}
@@ -43,7 +49,9 @@ function AnalyticsPage() {
             <h2 className="text-base font-semibold">Throughput by hour</h2>
             <p className="text-xs text-muted-foreground">checks executed per hour</p>
             <div className="mt-5">
-              <LatencyBars bars={[42, 55, 61, 48, 70, 88, 64, 52, 76, 91, 58, 46, 67, 73, 84, 59]} />
+              <LatencyBars
+                bars={[42, 55, 61, 48, 70, 88, 64, 52, 76, 91, 58, 46, 67, 73, 84, 59]}
+              />
             </div>
           </section>
 
@@ -55,7 +63,10 @@ function AnalyticsPage() {
               ) : (
                 <ul className="divide-y divide-border/70">
                   {monitors.data?.slice(0, 6).map((m) => (
-                    <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_7rem_4.5rem] items-center gap-3 py-3">
+                    <li
+                      key={m.id}
+                      className="grid grid-cols-[minmax(0,1fr)_7rem_4.5rem] items-center gap-3 py-3"
+                    >
                       <p className="min-w-0 truncate text-sm">{m.name}</p>
                       <Sparkline
                         points={m.latencySeries}

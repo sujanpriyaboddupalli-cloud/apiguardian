@@ -9,7 +9,10 @@ export const Route = createFileRoute("/dashboard/alerts")({
   head: () => ({
     meta: [
       { title: "Alerts — API Sentinel" },
-      { name: "description", content: "Escalation policies and alert channels for on-call response." },
+      {
+        name: "description",
+        content: "Escalation policies and alert channels for on-call response.",
+      },
       { property: "og:title", content: "Alerts — API Sentinel" },
       { property: "og:description", content: "Route incidents to the right on-call channel." },
     ],
@@ -35,14 +38,21 @@ function AlertsPage() {
     <DashboardShell
       title="Alerts"
       description="Channels and escalation policy"
-      actions={<Button variant="hero" size="sm">Add channel</Button>}
+      actions={
+        <Button variant="hero" size="sm">
+          Add channel
+        </Button>
+      }
     >
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <section className="glass-panel rounded-2xl p-5">
           <h2 className="text-base font-semibold">Channels</h2>
           <ul className="mt-4 divide-y divide-border/70">
             {channels.map((c) => (
-              <li key={c.name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-4">
+              <li
+                key={c.name}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-4"
+              >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/5 text-primary">
                   <c.icon className="h-4 w-4" />
                 </span>

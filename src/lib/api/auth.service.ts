@@ -1,12 +1,6 @@
 import { apiFetch, delay, getToken, setToken, USE_MOCK_API } from "./client";
 import { decodeIdToken } from "./google";
-import {
-  accountKey,
-  getStoredUser,
-  nameFromEmail,
-  orgFromEmail,
-  setStoredUser,
-} from "./session";
+import { accountKey, getStoredUser, nameFromEmail, orgFromEmail, setStoredUser } from "./session";
 import type { AuthSession, AuthUser } from "./types";
 
 /** Builds the account record for an email so every mail gets its own workspace. */

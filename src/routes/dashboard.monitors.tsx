@@ -36,9 +36,15 @@ export const Route = createFileRoute("/dashboard/monitors")({
   head: () => ({
     meta: [
       { title: "Monitors — API Sentinel" },
-      { name: "description", content: "Every monitored endpoint with status, response time and uptime." },
+      {
+        name: "description",
+        content: "Every monitored endpoint with status, response time and uptime.",
+      },
       { property: "og:title", content: "Monitors — API Sentinel" },
-      { property: "og:description", content: "Status, response time and uptime for every endpoint." },
+      {
+        property: "og:description",
+        content: "Status, response time and uptime for every endpoint.",
+      },
     ],
   }),
   component: MonitorsPage,
@@ -136,24 +142,33 @@ function MonitorsPage() {
             <EmptyBlock
               title="No monitors match"
               description="Try a different search term, or create a monitor for a new endpoint."
-              action={<Button variant="glass" size="sm" onClick={() => setQ("")}>Clear filter</Button>}
+              action={
+                <Button variant="glass" size="sm" onClick={() => setQ("")}>
+                  Clear filter
+                </Button>
+              }
             />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] border-collapse text-sm">
                 <thead>
                   <tr className="text-left">
-                    {["Endpoint", "Status", "Response", "Trend", "Uptime 30d", "Last checked"].map((h) => (
-                      <th key={h} className="mono-label pb-3 pr-4 font-normal">
-                        {h}
-                      </th>
-                    ))}
+                    {["Endpoint", "Status", "Response", "Trend", "Uptime 30d", "Last checked"].map(
+                      (h) => (
+                        <th key={h} className="mono-label pb-3 pr-4 font-normal">
+                          {h}
+                        </th>
+                      ),
+                    )}
                     <th className="pb-3 text-right font-normal" aria-label="Actions" />
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((m) => (
-                    <tr key={m.id} className="border-t border-border/70 transition-colors hover:bg-white/[0.03]">
+                    <tr
+                      key={m.id}
+                      className="border-t border-border/70 transition-colors hover:bg-white/[0.03]"
+                    >
                       <td className="max-w-[280px] py-4 pr-4">
                         <p className="truncate font-medium">{m.name}</p>
                         <p className="truncate font-mono text-[11px] text-muted-foreground">
@@ -164,7 +179,9 @@ function MonitorsPage() {
                         <StatusBadge status={m.status} />
                       </td>
                       <td className="py-4 pr-4 font-mono">
-                        {m.status === "paused" || m.status === "down" ? "—" : `${m.responseTimeMs}ms`}
+                        {m.status === "paused" || m.status === "down"
+                          ? "—"
+                          : `${m.responseTimeMs}ms`}
                       </td>
                       <td className="w-32 py-4 pr-4">
                         <Sparkline
@@ -179,7 +196,11 @@ function MonitorsPage() {
                       <td className="py-4 text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" aria-label={`Actions for ${m.name}`}>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`Actions for ${m.name}`}
+                            >
                               <MoreHorizontal className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
@@ -189,9 +210,13 @@ function MonitorsPage() {
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => pauseMutation.mutate(m.id)}>
                               {m.status === "paused" ? (
-                                <><Play className="h-4 w-4" /> Resume</>
+                                <>
+                                  <Play className="h-4 w-4" /> Resume
+                                </>
                               ) : (
-                                <><Pause className="h-4 w-4" /> Pause</>
+                                <>
+                                  <Pause className="h-4 w-4" /> Pause
+                                </>
                               )}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />

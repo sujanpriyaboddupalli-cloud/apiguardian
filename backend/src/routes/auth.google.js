@@ -34,7 +34,14 @@ router.post("/google", async (req, res, next) => {
     let user = await User.findOne({ email });
     if (!user) {
       const domain = email.split("@")[1] || "";
-      const generic = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com"];
+      const generic = [
+        "gmail.com",
+        "googlemail.com",
+        "outlook.com",
+        "hotmail.com",
+        "yahoo.com",
+        "icloud.com",
+      ];
       user = await User.create({
         name: claims.name || email.split("@")[0],
         email,

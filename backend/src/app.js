@@ -21,7 +21,6 @@ app.use("/api/overview", require("./routes/overview.routes"));
 
 app.use((_req, res) => res.status(404).json({ message: "Route not found" }));
 
-// eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {
   console.error(err);
   const status = err.status || (err.name === "ValidationError" ? 400 : 500);

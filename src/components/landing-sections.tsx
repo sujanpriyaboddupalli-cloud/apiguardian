@@ -163,7 +163,10 @@ export function HowItWorks() {
 export function DashboardPreview() {
   return (
     <section className="relative overflow-hidden py-24">
-      <div className="orb -top-20 left-1/4 h-[420px] w-[420px]" style={{ background: "var(--violet-core)" }} />
+      <div
+        className="orb -top-20 left-1/4 h-[420px] w-[420px]"
+        style={{ background: "var(--violet-core)" }}
+      />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="text-center">
           <SectionLabel>The console</SectionLabel>
@@ -171,7 +174,8 @@ export function DashboardPreview() {
             One console for uptime, latency and incidents.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
-            Every check, every region, every regression — correlated on a single timeline your whole team can read.
+            Every check, every region, every regression — correlated on a single timeline your whole
+            team can read.
           </p>
         </Reveal>
 
@@ -197,7 +201,13 @@ const tiers = [
     blurb: "For side projects and a first taste of real monitoring.",
     cta: "Start monitoring free",
     variant: "outline" as const,
-    features: ["10 monitors", "5-minute check interval", "3 regions", "Email alerts", "7-day retention"],
+    features: [
+      "10 monitors",
+      "5-minute check interval",
+      "3 regions",
+      "Email alerts",
+      "7-day retention",
+    ],
   },
   {
     name: "Pro",
@@ -240,9 +250,12 @@ export function Pricing() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <SectionLabel>Pricing</SectionLabel>
-          <h2 className="mt-4 max-w-2xl text-3xl sm:text-4xl">Per-seat pricing is a tax on visibility.</h2>
+          <h2 className="mt-4 max-w-2xl text-3xl sm:text-4xl">
+            Per-seat pricing is a tax on visibility.
+          </h2>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-            Unlimited team members on every plan. You pay for checks, not for the people reading them.
+            Unlimited team members on every plan. You pay for checks, not for the people reading
+            them.
           </p>
         </Reveal>
 
@@ -272,7 +285,10 @@ export function Pricing() {
                   <p className="mt-3 text-sm text-muted-foreground">{t.blurb}</p>
                   <ul className="mt-7 flex-1 space-y-3">
                     {t.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                      <li
+                        key={f}
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                      >
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
                         {f}
                       </li>
@@ -410,12 +426,16 @@ export function Faq() {
 export function ClosingCta() {
   return (
     <section className="relative overflow-hidden py-24">
-      <div className="orb top-0 left-1/3 h-[380px] w-[380px]" style={{ background: "var(--emerald-core)" }} />
+      <div
+        className="orb top-0 left-1/3 h-[380px] w-[380px]"
+        style={{ background: "var(--emerald-core)" }}
+      />
       <div className="relative mx-auto max-w-3xl px-6 text-center">
         <Reveal>
           <h2 className="text-3xl sm:text-4xl">Know before your customers do.</h2>
           <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
-            Ten monitors, eighteen regions, zero credit card. Your first check runs in under two minutes.
+            Ten monitors, eighteen regions, zero credit card. Your first check runs in under two
+            minutes.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button variant="hero" size="lg">
@@ -435,11 +455,23 @@ export function ClosingCta() {
 const footerNav = [
   {
     heading: "Product",
-    links: ["Uptime monitoring", "Latency analytics", "Incident alerting", "Status pages", "Monitoring regions"],
+    links: [
+      "Uptime monitoring",
+      "Latency analytics",
+      "Incident alerting",
+      "Status pages",
+      "Monitoring regions",
+    ],
   },
-  { heading: "Developers", links: ["Documentation", "API reference", "CLI", "Terraform provider", "Changelog"] },
+  {
+    heading: "Developers",
+    links: ["Documentation", "API reference", "CLI", "Terraform provider", "Changelog"],
+  },
   { heading: "Company", links: ["About", "Careers", "Security", "Trust center", "Contact"] },
-  { heading: "Resources", links: ["SLA calculator", "Incident playbooks", "Blog", "Community", "Support"] },
+  {
+    heading: "Resources",
+    links: ["SLA calculator", "Incident playbooks", "Blog", "Community", "Support"],
+  },
 ];
 
 export function Footer() {

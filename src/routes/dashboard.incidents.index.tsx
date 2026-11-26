@@ -13,7 +13,10 @@ export const Route = createFileRoute("/dashboard/incidents/")({
   head: () => ({
     meta: [
       { title: "Incidents — API Sentinel" },
-      { name: "description", content: "Open and resolved incidents with severity, duration and timelines." },
+      {
+        name: "description",
+        content: "Open and resolved incidents with severity, duration and timelines.",
+      },
       { property: "og:title", content: "Incidents — API Sentinel" },
       { property: "og:description", content: "Track open and resolved API incidents." },
     ],
@@ -28,7 +31,11 @@ function IncidentsPage() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("active");
 
   const rows = (data ?? []).filter((i) =>
-    filter === "all" ? true : filter === "resolved" ? i.state === "resolved" : i.state !== "resolved",
+    filter === "all"
+      ? true
+      : filter === "resolved"
+        ? i.state === "resolved"
+        : i.state !== "resolved",
   );
 
   return (
@@ -43,7 +50,9 @@ function IncidentsPage() {
               onClick={() => setFilter(f)}
               className={cn(
                 "rounded-md px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors",
-                filter === f ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground",
+                filter === f
+                  ? "bg-primary/15 text-primary"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {f}
@@ -60,7 +69,11 @@ function IncidentsPage() {
         <EmptyBlock
           title="All clear"
           description="No incidents match this filter. Every monitor is reporting healthy checks."
-          action={<Button variant="glass" size="sm" onClick={() => setFilter("all")}>Show all</Button>}
+          action={
+            <Button variant="glass" size="sm" onClick={() => setFilter("all")}>
+              Show all
+            </Button>
+          }
         />
       ) : (
         <ul className="space-y-3">
@@ -75,7 +88,9 @@ function IncidentsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <SeverityBadge severity={incident.severity} />
                     <StateBadge state={incident.state} />
-                    <span className="font-mono text-[11px] text-muted-foreground">#{incident.id}</span>
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      #{incident.id}
+                    </span>
                   </div>
                   <p className="mt-2 truncate font-medium">{incident.title}</p>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">

@@ -19,7 +19,6 @@ const buttonVariants = cva(
         hero: "bg-duo text-primary-foreground font-semibold shadow-glow-emerald transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-glow-violet",
         glass:
           "glass text-foreground hover:border-primary/50 transition-[border-color,box-shadow] hover:shadow-glow-emerald",
-
       },
       size: {
         default: "h-9 px-4 py-2",

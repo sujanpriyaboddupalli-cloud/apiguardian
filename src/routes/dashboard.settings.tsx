@@ -12,7 +12,10 @@ export const Route = createFileRoute("/dashboard/settings")({
   head: () => ({
     meta: [
       { title: "Settings — API Sentinel" },
-      { name: "description", content: "Workspace, API and notification settings for API Sentinel." },
+      {
+        name: "description",
+        content: "Workspace, API and notification settings for API Sentinel.",
+      },
       { property: "og:title", content: "Settings — API Sentinel" },
       { property: "og:description", content: "Manage workspace and API configuration." },
     ],
@@ -37,7 +40,9 @@ function SettingsPage() {
               <Label htmlFor="ws-owner">Owner email</Label>
               {ready && <Input id="ws-owner" defaultValue={user?.email ?? ""} type="email" />}
             </div>
-            <Button variant="hero" size="sm">Save changes</Button>
+            <Button variant="hero" size="sm">
+              Save changes
+            </Button>
           </div>
         </section>
 
@@ -53,7 +58,9 @@ function SettingsPage() {
             </div>
             <div className="flex items-center justify-between gap-4">
               <dt className="text-muted-foreground">Mode</dt>
-              <dd className="font-mono text-xs">{USE_MOCK_API ? "mock fixtures" : "live backend"}</dd>
+              <dd className="font-mono text-xs">
+                {USE_MOCK_API ? "mock fixtures" : "live backend"}
+              </dd>
             </div>
           </dl>
           <p className="mt-4 rounded-lg border border-border bg-white/[0.03] p-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
@@ -71,7 +78,10 @@ function SettingsPage() {
               ["Maintenance windows", "Suppress alerts during scheduled windows", true],
               ["Anonymous usage analytics", "Help us improve check scheduling", false],
             ].map(([title, desc, on]) => (
-              <li key={String(title)} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4">
+              <li
+                key={String(title)}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4"
+              >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">{title as string}</p>
                   <p className="truncate text-xs text-muted-foreground">{desc as string}</p>

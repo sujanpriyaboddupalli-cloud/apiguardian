@@ -2,7 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, AlertTriangle, Clock, Radar } from "lucide-react";
 
 import { LatencyChart } from "@/components/dashboard/latency-chart";
-import { StatCard, StateBadge, StatusPulse, SeverityBadge, statusTone } from "@/components/dashboard/primitives";
+import {
+  StatCard,
+  StateBadge,
+  StatusPulse,
+  SeverityBadge,
+  statusTone,
+} from "@/components/dashboard/primitives";
 import { DashboardShell } from "@/components/dashboard/shell";
 import { EmptyBlock, ErrorBlock, LoadingBlock } from "@/components/dashboard/states";
 import { Button } from "@/components/ui/button";
@@ -13,9 +19,15 @@ export const Route = createFileRoute("/dashboard/")({
   head: () => ({
     meta: [
       { title: "Overview — API Sentinel" },
-      { name: "description", content: "Uptime, latency and incident overview for your monitored endpoints." },
+      {
+        name: "description",
+        content: "Uptime, latency and incident overview for your monitored endpoints.",
+      },
       { property: "og:title", content: "Overview — API Sentinel" },
-      { property: "og:description", content: "Live uptime and latency across every monitored endpoint." },
+      {
+        property: "og:description",
+        content: "Live uptime and latency across every monitored endpoint.",
+      },
     ],
   }),
   component: OverviewPage,
@@ -59,7 +71,10 @@ function OverviewPage() {
             ))}
           </div>
         ) : overview.isError ? (
-          <ErrorBlock message={(overview.error as Error).message} onRetry={() => overview.refetch()} />
+          <ErrorBlock
+            message={(overview.error as Error).message}
+            onRetry={() => overview.refetch()}
+          />
         ) : (
           overview.data && (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -118,7 +133,10 @@ function OverviewPage() {
           <section className="glass-panel rounded-2xl p-5">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
               <h2 className="min-w-0 truncate text-base font-semibold">Recent incidents</h2>
-              <Link to="/dashboard/incidents" className="shrink-0 font-mono text-[11px] text-primary hover:underline">
+              <Link
+                to="/dashboard/incidents"
+                className="shrink-0 font-mono text-[11px] text-primary hover:underline"
+              >
                 view all
               </Link>
             </div>
@@ -126,9 +144,15 @@ function OverviewPage() {
               {incidents.isLoading ? (
                 <LoadingBlock rows={3} />
               ) : incidents.isError ? (
-                <ErrorBlock message={(incidents.error as Error).message} onRetry={() => incidents.refetch()} />
+                <ErrorBlock
+                  message={(incidents.error as Error).message}
+                  onRetry={() => incidents.refetch()}
+                />
               ) : !incidents.data?.length ? (
-                <EmptyBlock title="No incidents" description="Nothing has broken in the selected window." />
+                <EmptyBlock
+                  title="No incidents"
+                  description="Nothing has broken in the selected window."
+                />
               ) : (
                 <ul className="space-y-3">
                   {incidents.data.slice(0, 4).map((incident) => (
@@ -164,7 +188,10 @@ function OverviewPage() {
               <h2 className="text-base font-semibold">Monitor status</h2>
               <p className="text-xs text-muted-foreground">Checks refresh every 30 seconds</p>
             </div>
-            <Link to="/dashboard/monitors" className="shrink-0 font-mono text-[11px] text-primary hover:underline">
+            <Link
+              to="/dashboard/monitors"
+              className="shrink-0 font-mono text-[11px] text-primary hover:underline"
+            >
               manage
             </Link>
           </div>
@@ -172,7 +199,10 @@ function OverviewPage() {
             {monitors.isLoading ? (
               <LoadingBlock rows={2} />
             ) : monitors.isError ? (
-              <ErrorBlock message={(monitors.error as Error).message} onRetry={() => monitors.refetch()} />
+              <ErrorBlock
+                message={(monitors.error as Error).message}
+                onRetry={() => monitors.refetch()}
+              />
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {monitors.data?.map((m) => (
@@ -181,13 +211,17 @@ function OverviewPage() {
                       <StatusPulse status={m.status} />
                       <p className="min-w-0 flex-1 truncate text-sm font-medium">{m.name}</p>
                     </div>
-                    <p className="mt-2 truncate font-mono text-[11px] text-muted-foreground">{m.region}</p>
+                    <p className="mt-2 truncate font-mono text-[11px] text-muted-foreground">
+                      {m.region}
+                    </p>
                     <div className="mt-3 flex items-end justify-between gap-2">
                       <span
                         className="font-display text-xl font-semibold"
                         style={{ color: statusTone[m.status].color }}
                       >
-                        {m.status === "paused" || m.status === "down" ? "—" : `${m.responseTimeMs}ms`}
+                        {m.status === "paused" || m.status === "down"
+                          ? "—"
+                          : `${m.responseTimeMs}ms`}
                       </span>
                       <span className="font-mono text-[11px] text-muted-foreground">
                         {m.uptime30d.toFixed(2)}%

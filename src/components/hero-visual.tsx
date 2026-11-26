@@ -18,7 +18,10 @@ export function HeroVisual() {
   const [enable3d, setEnable3d] = useState(false);
 
   useEffect(() => {
-    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
     const lowPower =
       window.matchMedia("(max-width: 767px)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||

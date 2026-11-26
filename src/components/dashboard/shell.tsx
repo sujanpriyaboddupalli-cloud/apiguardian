@@ -41,7 +41,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     ? `${user.plan[0]!.toUpperCase() + user.plan.slice(1)} · ${monitorCount} monitors`
     : "Free plan";
 
-
   return (
     <div className="flex h-full flex-col gap-6 p-4">
       <Link to="/" className="flex items-center gap-2 px-2 py-1" onClick={onNavigate}>
@@ -132,7 +131,6 @@ export function DashboardShell({
     if (ready && !user) navigate({ to: "/login" });
   }, [ready, user, navigate]);
 
-
   return (
     <div className="grid-bg noise min-h-screen bg-background">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -172,7 +170,9 @@ export function DashboardShell({
                 <div className="min-w-0">
                   <h1 className="truncate text-lg font-semibold sm:text-xl">{title}</h1>
                   {description && (
-                    <p className="truncate text-xs text-muted-foreground sm:text-sm">{description}</p>
+                    <p className="truncate text-xs text-muted-foreground sm:text-sm">
+                      {description}
+                    </p>
                   )}
                 </div>
               </div>

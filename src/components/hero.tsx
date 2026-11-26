@@ -43,9 +43,9 @@ export function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
-              API Guardian probes every endpoint you own from 18 global regions, isolates DNS, TLS and
-              TTFB regressions down to the millisecond, and pages the right engineer with the failing
-              assertion attached.
+              API Guardian probes every endpoint you own from 18 global regions, isolates DNS, TLS
+              and TTFB regressions down to the millisecond, and pages the right engineer with the
+              failing assertion attached.
             </p>
           </Reveal>
 
@@ -67,7 +67,8 @@ export function Hero() {
             <pre className="glass mt-10 max-w-lg overflow-x-auto rounded-lg p-4 font-mono text-[11px] leading-relaxed">
               <code className="text-muted-foreground">
                 <span className="text-primary">$</span> npx sentinel watch api.acme.io{"\n"}
-                <span className="text-accent">→</span> 12 endpoints discovered from openapi.json{"\n"}
+                <span className="text-accent">→</span> 12 endpoints discovered from openapi.json
+                {"\n"}
                 <span className="text-accent">→</span> probing us-east-1 eu-west-1 ap-south-1{"\n"}
                 <span className="text-primary">✓</span> live · p95 96ms · 0 failing assertions
               </code>

@@ -30,7 +30,10 @@ export function accountKey(email: string): string {
 
 export function initialsOf(name: string, email: string): string {
   const source = name.trim() || email;
-  const parts = source.replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean);
+  const parts = source
+    .replace(/@.*/, "")
+    .split(/[\s._-]+/)
+    .filter(Boolean);
   const letters = parts.slice(0, 2).map((p) => p[0] ?? "");
   return (letters.join("") || source.slice(0, 2)).toUpperCase();
 }

@@ -138,7 +138,8 @@ export const mockIncidents: Incident[] = [
         at: iso(46),
         state: "investigating",
         author: "Guardian Bot",
-        message: "3 consecutive failed checks from ap-south-1 — HTTP 503. Incident opened automatically.",
+        message:
+          "3 consecutive failed checks from ap-south-1 — HTTP 503. Incident opened automatically.",
       },
       {
         id: "ev_2",
@@ -152,14 +153,16 @@ export const mockIncidents: Incident[] = [
         at: iso(28),
         state: "identified",
         author: "Priya N.",
-        message: "Root cause identified: retry storm from a partner integration exhausted the consumer pool. Rate limit applied at the edge.",
+        message:
+          "Root cause identified: retry storm from a partner integration exhausted the consumer pool. Rate limit applied at the edge.",
       },
       {
         id: "ev_4",
         at: iso(9),
         state: "identified",
         author: "Guardian Bot",
-        message: "Error rate down from 96% → 31%. Awaiting 5 clean checks before moving to monitoring.",
+        message:
+          "Error rate down from 96% → 31%. Awaiting 5 clean checks before moving to monitoring.",
       },
     ],
   },
@@ -195,7 +198,8 @@ export const mockIncidents: Incident[] = [
         at: iso(60),
         state: "monitoring",
         author: "Marco L.",
-        message: "Primary restored. Latency trending to baseline — monitoring for 2 hours before resolve.",
+        message:
+          "Primary restored. Latency trending to baseline — monitoring for 2 hours before resolve.",
       },
     ],
   },
@@ -231,7 +235,8 @@ export const mockIncidents: Incident[] = [
         at: iso(1418),
         state: "resolved",
         author: "Dana K.",
-        message: "All checks green for 30 minutes. Incident resolved; throttling added to the reindex job permanently.",
+        message:
+          "All checks green for 30 minutes. Incident resolved; throttling added to the reindex job permanently.",
       },
     ],
   },

@@ -11,7 +11,10 @@ export const Route = createFileRoute("/dashboard/incidents/$incidentId")({
   head: () => ({
     meta: [
       { title: "Incident detail — API Sentinel" },
-      { name: "description", content: "Timeline-style incident log with severity, root cause and updates." },
+      {
+        name: "description",
+        content: "Timeline-style incident log with severity, root cause and updates.",
+      },
       { property: "og:title", content: "Incident detail — API Sentinel" },
       { property: "og:description", content: "Full incident timeline and root cause." },
     ],
@@ -79,7 +82,11 @@ function IncidentDetailPage() {
                         color: resolved ? "var(--emerald-core)" : "var(--violet-core)",
                       }}
                     >
-                      {resolved ? <CheckCircle2 className="h-3.5 w-3.5" /> : <CircleDot className="h-3.5 w-3.5" />}
+                      {resolved ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                      ) : (
+                        <CircleDot className="h-3.5 w-3.5" />
+                      )}
                     </span>
 
                     <div className="glass rounded-xl p-4">
@@ -105,7 +112,10 @@ function IncidentDetailPage() {
                   ["Monitor", data.monitorName],
                   ["Regions", data.affectedRegions.join(", ")],
                   ["Started", timeOf(data.startedAt)],
-                  ["Duration", `${Math.floor(data.durationMinutes / 60)}h ${data.durationMinutes % 60}m`],
+                  [
+                    "Duration",
+                    `${Math.floor(data.durationMinutes / 60)}h ${data.durationMinutes % 60}m`,
+                  ],
                   ["Resolved", data.resolvedAt ? timeOf(data.resolvedAt) : "—"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-start justify-between gap-4">
@@ -126,8 +136,12 @@ function IncidentDetailPage() {
             <div className="glass-panel rounded-2xl p-5">
               <p className="mono-label">Actions</p>
               <div className="mt-3 flex flex-col gap-2">
-                <Button variant="hero" size="sm">Post update</Button>
-                <Button variant="glass" size="sm">Mark resolved</Button>
+                <Button variant="hero" size="sm">
+                  Post update
+                </Button>
+                <Button variant="glass" size="sm">
+                  Mark resolved
+                </Button>
               </div>
             </div>
           </aside>

@@ -26,8 +26,16 @@ router.get("/:id", async (req, res, next) => {
 
 router.post("/", async (req, res, next) => {
   try {
-    const { name, url, method, region, intervalSeconds, expectedStatusCode, timeoutMs, alertEmail } =
-      req.body || {};
+    const {
+      name,
+      url,
+      method,
+      region,
+      intervalSeconds,
+      expectedStatusCode,
+      timeoutMs,
+      alertEmail,
+    } = req.body || {};
     if (!name || !url) return res.status(400).json({ message: "Name and URL are required" });
 
     const monitor = await Monitor.create({

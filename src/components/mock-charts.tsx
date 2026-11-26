@@ -10,7 +10,13 @@ export function Sparkline({
   stroke?: string;
 }) {
   if (!points || points.length === 0) {
-    return <svg viewBox="0 0 100 30" preserveAspectRatio="none" className={cn("h-8 w-full", className)} />;
+    return (
+      <svg
+        viewBox="0 0 100 30"
+        preserveAspectRatio="none"
+        className={cn("h-8 w-full", className)}
+      />
+    );
   }
 
   const max = Math.max(...points);
@@ -43,7 +49,10 @@ export function StatusDot({ tone = "ok" }: { tone?: "ok" | "warn" | "down" }) {
     tone === "ok" ? "var(--emerald-core)" : tone === "warn" ? "var(--warning)" : "var(--incident)";
   return (
     <span className="relative inline-flex h-2 w-2 items-center justify-center">
-      <span className="status-pulse block h-2 w-2 rounded-full" style={{ color, background: color }} />
+      <span
+        className="status-pulse block h-2 w-2 rounded-full"
+        style={{ color, background: color }}
+      />
     </span>
   );
 }

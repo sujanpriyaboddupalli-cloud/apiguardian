@@ -86,7 +86,9 @@ export function MonitorDialog({ monitor, open, onOpenChange, trigger }: MonitorD
         <DialogTrigger asChild>{trigger}</DialogTrigger>
       ) : monitor ? null : (
         <DialogTrigger asChild>
-          <Button variant="hero" size="sm">New monitor</Button>
+          <Button variant="hero" size="sm">
+            New monitor
+          </Button>
         </DialogTrigger>
       )}
       <DialogContent className="glass-panel sm:max-w-md">

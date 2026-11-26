@@ -62,11 +62,23 @@ function SignupPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="su-name">Full name</Label>
-            <Input id="su-name" value={form.name} onChange={set("name")} placeholder="Ada Lovelace" required />
+            <Input
+              id="su-name"
+              value={form.name}
+              onChange={set("name")}
+              placeholder="Ada Lovelace"
+              required
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="su-org">Organization</Label>
-            <Input id="su-org" value={form.org} onChange={set("org")} placeholder="Acme Platform" required />
+            <Input
+              id="su-org"
+              value={form.org}
+              onChange={set("org")}
+              placeholder="Acme Platform"
+              required
+            />
           </div>
         </div>
         <div className="space-y-2">
@@ -95,7 +107,10 @@ function SignupPage() {
         </div>
 
         {error && (
-          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
             {error.message}
           </p>
         )}

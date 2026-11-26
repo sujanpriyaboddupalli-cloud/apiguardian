@@ -9,7 +9,10 @@ export const Route = createFileRoute("/dashboard/status-pages")({
   head: () => ({
     meta: [
       { title: "Status Pages — API Sentinel" },
-      { name: "description", content: "Public status pages powered by your monitors and incident timelines." },
+      {
+        name: "description",
+        content: "Public status pages powered by your monitors and incident timelines.",
+      },
       { property: "og:title", content: "Status Pages — API Sentinel" },
       { property: "og:description", content: "Publish uptime transparency to your customers." },
     ],
@@ -18,8 +21,20 @@ export const Route = createFileRoute("/dashboard/status-pages")({
 });
 
 const pages = [
-  { name: "status.acme.io", audience: "Public", monitors: 6, subscribers: 1284, state: "up" as const },
-  { name: "internal.status.acme.io", audience: "Team only", monitors: 8, subscribers: 42, state: "degraded" as const },
+  {
+    name: "status.acme.io",
+    audience: "Public",
+    monitors: 6,
+    subscribers: 1284,
+    state: "up" as const,
+  },
+  {
+    name: "internal.status.acme.io",
+    audience: "Team only",
+    monitors: 8,
+    subscribers: 42,
+    state: "degraded" as const,
+  },
 ];
 
 function StatusPagesPage() {
@@ -27,7 +42,11 @@ function StatusPagesPage() {
     <DashboardShell
       title="Status Pages"
       description="Share uptime transparency with customers"
-      actions={<Button variant="hero" size="sm">New status page</Button>}
+      actions={
+        <Button variant="hero" size="sm">
+          New status page
+        </Button>
+      }
     >
       <div className="grid gap-4 lg:grid-cols-2">
         {pages.map((p) => (

@@ -75,10 +75,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "API Guardian" },
-      { name: "description", content: "API monitoring and observability for teams that ship APIs." },
+      {
+        name: "description",
+        content: "API monitoring and observability for teams that ship APIs.",
+      },
       { name: "author", content: "API Guardian" },
       { property: "og:title", content: "API Guardian" },
-      { property: "og:description", content: "API monitoring and observability for teams that ship APIs." },
+      {
+        property: "og:description",
+        content: "API monitoring and observability for teams that ship APIs.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

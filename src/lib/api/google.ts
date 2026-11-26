@@ -47,7 +47,11 @@ export function loadGoogleIdentity(): Promise<GoogleAccounts> {
 }
 
 /** Decodes the (already-signed) ID token payload for display purposes only. */
-export function decodeIdToken(credential: string): { email?: string; name?: string; picture?: string } {
+export function decodeIdToken(credential: string): {
+  email?: string;
+  name?: string;
+  picture?: string;
+} {
   const part = credential.split(".")[1];
   if (!part) return {};
   const json = atob(part.replace(/-/g, "+").replace(/_/g, "/"));
